@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **性能**：`fused_rmsnorm_rope` 将跨 head 的 RoPE pair 展平到同一索引空间，
+  默认 `BLOCK_SIZE=256`；RTX 4090 大 shape 逻辑带宽从约 346 GB/s 提升到
+  约 915 GB/s。
 - **性能**：`fused_gated_mlp` 的 fp16/bf16 默认 tile 调整为
   `128×128×64 / 8 warps`；RTX 4090 LLM benchmark shape 从约 20–31
   TFLOPS 提升到约 87–132 TFLOPS。fp32 默认保留小 tile，避免 sm_89

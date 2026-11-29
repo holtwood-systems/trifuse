@@ -83,46 +83,43 @@ def fused_rmsnorm_rope_kernel(
     # Step 2: Apply RMSNorm and RoPE together
     half_head = head_dim // 2
 
-    for head_idx in range(num_heads):
-        head_offset = head_idx * head_dim
+    total_pairs = num_heads * half_head
 
-        # Process pairs for RoPE rotation
-        for i in range(0, half_head, BLOCK_SIZE):
-            cols = i + tl.arange(0, BLOCK_SIZE)
-            mask = cols < half_head
+    # Process RoPE pairs across all heads as one flattened index space. This keeps
+    # BLOCK_SIZE lanes useful instead of launching one narrow half-head vector per head.
+    for pair_start in range(0, total_pairs, BLOCK_SIZE):
+        pair_cols = pair_start + tl.arange(0, BLOCK_SIZE)
+        mask = pair_cols < total_pairs
+        head_idx = pair_cols // half_head
+        dim_idx = pair_cols % half_head
 
-            # Indices for first and second half of head
-            idx1 = head_offset + cols
-            idx2 = head_offset + half_head + cols
+        # Indices for first and second half of each head
+        idx1 = head_idx * head_dim + dim_idx
+        idx2 = idx1 + half_head
 
-            # Load x values
-            x1 = tl.load(x_row + idx1 * stride_x_hidden, mask=mask, other=0.0)
-            x2 = tl.load(x_row + idx2 * stride_x_hidden, mask=mask, other=0.0)
+        # Load x values
+        x1 = tl.load(x_row + idx1 * stride_x_hidden, mask=mask, other=0.0)
+        x2 = tl.load(x_row + idx2 * stride_x_hidden, mask=mask, other=0.0)
 
-            # Load weights
-            w1 = tl.load(weight_ptr + idx1, mask=mask, other=0.0)
-            w2 = tl.load(weight_ptr + idx2, mask=mask, other=0.0)
+        # Load weights
+        w1 = tl.load(weight_ptr + idx1, mask=mask, other=0.0)
+        w2 = tl.load(weight_ptr + idx2, mask=mask, other=0.0)
 
-            # Apply RMSNorm
-            x1_norm = x1.to(tl.float32) * rrms * w1.to(tl.float32)
-            x2_norm = x2.to(tl.float32) * rrms * w2.to(tl.float32)
+        # Apply RMSNorm
+        x1_norm = x1.to(tl.float32) * rrms * w1.to(tl.float32)
+        x2_norm = x2.to(tl.float32) * rrms * w2.to(tl.float32)
 
-            # Load cos and sin
-            cos_val = tl.load(cos_row + cols * stride_cos_dim, mask=mask, other=1.0)
-            sin_val = tl.load(sin_row + cols * stride_cos_dim, mask=mask, other=0.0)
+        # Load cos and sin
+        cos_val = tl.load(cos_row + dim_idx * stride_cos_dim, mask=mask, other=1.0)
+        sin_val = tl.load(sin_row + dim_idx * stride_cos_dim, mask=mask, other=0.0)
 
-            # Apply RoPE rotation
-            out1 = x1_norm * cos_val.to(tl.float32) - x2_norm * sin_val.to(tl.float32)
-            out2 = x1_norm * sin_val.to(tl.float32) + x2_norm * cos_val.to(tl.float32)
+        # Apply RoPE rotation
+        out1 = x1_norm * cos_val.to(tl.float32) - x2_norm * sin_val.to(tl.float32)
+        out2 = x1_norm * sin_val.to(tl.float32) + x2_norm * cos_val.to(tl.float32)
 
-            # Store results
-            tl.store(out_row + idx1 * stride_out_hidden, out1.to(x1.dtype), mask=mask)
-            tl.store(out_row + idx2 * stride_out_hidden, out2.to(x1.dtype), mask=mask)
-
-
-def _largest_pow2_leq(n: int) -> int:
-    """不超过 n 的最大 2 的幂（n >= 1 时结果 >= 1）。"""
-    return 1 << (max(int(n), 1).bit_length() - 1)
+        # Store results
+        tl.store(out_row + idx1 * stride_out_hidden, out1.to(x1.dtype), mask=mask)
+        tl.store(out_row + idx2 * stride_out_hidden, out2.to(x1.dtype), mask=mask)
 
 
 def _require_pow2(value: int, name: str) -> None:
@@ -207,11 +204,10 @@ def fused_rmsnorm_rope(
     # Allocate output
     output = torch.empty_like(x)
 
-    # BLOCK_SIZE 必须是 2 的幂（tl.arange 要求）。head_dim//2 非 2 的幂时
-    # （如 head_dim=96 → 48）取不超过它的最大 2 的幂，越界由 kernel 的
-    # cols < half_head 掩码兜底。
+    # BLOCK_SIZE 必须是 2 的幂（tl.arange 要求）。kernel 现在把跨 head 的
+    # RoPE pair 展平到同一索引空间，越界由 pair_cols < total_pairs 掩码兜底。
     if BLOCK_SIZE is None:
-        BLOCK_SIZE = min(128, _largest_pow2_leq(head_dim // 2))
+        BLOCK_SIZE = 256
     _require_pow2(BLOCK_SIZE, "BLOCK_SIZE")
 
     # Launch kernel
