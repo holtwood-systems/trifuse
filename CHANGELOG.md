@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **性能**：`fused_gated_mlp` 的 fp16/bf16 默认 tile 调整为
+  `128×128×64 / 8 warps`；RTX 4090 LLM benchmark shape 从约 20–31
+  TFLOPS 提升到约 87–132 TFLOPS。fp32 默认保留小 tile，避免 sm_89
+  shared memory 上限启动失败。
 - **测试修复**：`test_sgemm_bf16` 的正确性 oracle 从后端相关的
   `torch.mm` bf16 改为 fp32 累加参考；RTX 4090 / torch 2.7.1 诊断表明
   Triton 的 fp32 accumulator 本就比 torch.mm bf16 更接近 fp32 参考，

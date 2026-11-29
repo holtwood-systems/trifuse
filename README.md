@@ -30,7 +30,7 @@
   `register_fake` 支持接入 `torch.compile` / `torch.export`。
 - **最新 RTX 4090 验证结果包（2026-11-29）**：pytest **133/133**；
   `fused_rmsnorm_rope` 18/18 正确、最大 shape **362.6 GB/s**；
-  `fused_gated_mlp` 8/8 正确、峰值 **30.8 TFLOPS**。同包记录了
+  `fused_gated_mlp` 8/8 正确；随后默认 tile 优化在配对 A/B 中达到峰值 **132.2 TFLOPS**。同包记录了
   `test_sgemm_bf16` 的 oracle 诊断与修复：原失败来自后端相关的 `torch.mm` bf16
   参照，不是 Triton fp32 accumulator 的数值回归，见
   [`docs/performance/results/2026-11-29-rtx4090/report.md`](docs/performance/results/2026-11-29-rtx4090/report.md)。
@@ -177,7 +177,7 @@ gelu 使用精确 erf 定义；fp32 输入路径禁用 TF32 截断。数值正�
 | `fused_rmsnorm_rope` | 算子融合为什么省一次 HBM 往返；RoPE half-split 与 interleaved 两种布局；eps 放在 norm 内还是外 |
 | `flash_attention`（online softmax） | 分块 + running max/sum 的等价性推导；causal 边界块处理；与 SDPA 对照的容差设定 |
 | `fused_gated_mlp`（SwiGLU 契约） | 契约显式声明只有 gate/up 两次 GEMM、不含 down projection；activation 可插拔（silu/gegu） |
-| 362.6 GB/s vs 30.8 TFLOPS | 同仓两个 kernel 分别落在带宽受限与算力受限——roofline 判别的实测实例 |
+| 362.6 GB/s vs 132.2 TFLOPS | 同仓两个 kernel 分别落在带宽受限与算力受限——roofline 判别的实测实例 |
 | `custom_op + register_fake` | 与 `torch.library.triton_op`（2.13+）的取舍（见上方注册策略）；torch.compile 图捕获 |
 | autotuner / `BenchmarkSuite` | block 配置搜索、warmup 与统计口径、数值验证失败时拒绝计时 |
 | bf16 SGEMM oracle 修正 | fp32 累加参考 vs 后端相关 `torch.mm` bf16；容差语义与跨硬件测试稳定性 |

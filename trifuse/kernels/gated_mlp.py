@@ -193,11 +193,11 @@ def fused_gated_mlp(
     gate_weight: torch.Tensor,
     up_weight: torch.Tensor,
     activation: str = "silu",
-    BLOCK_M: int = 32,
-    BLOCK_N: int = 64,
-    BLOCK_K: int = 32,
-    num_warps: int = 4,
-    num_stages: int = 3,
+    BLOCK_M: int | None = None,
+    BLOCK_N: int | None = None,
+    BLOCK_K: int | None = None,
+    num_warps: int | None = None,
+    num_stages: int | None = None,
 ) -> torch.Tensor:
     """Apply fused Gated MLP transformation.
 
@@ -260,6 +260,20 @@ def fused_gated_mlp(
     # fp32 输入必须禁 TF32（否则精度损失 ~2 个数量级，见 sgemm.py 同一约定）；
     # fp16/bf16 输入不受该参数影响。
     input_precision = "ieee" if x.dtype == torch.float32 else "tf32"
+
+    # fp16/bf16 使用 LLM 形状上的大张量核心 tile；fp32 输入的共享内存占用翻倍，
+    # 保留小 tile 以避免在 sm_89 99KB 共享内存上限下启动失败。
+    tensor_core_dtype = x.dtype in (torch.float16, torch.bfloat16)
+    if BLOCK_M is None:
+        BLOCK_M = 128 if tensor_core_dtype else 32
+    if BLOCK_N is None:
+        BLOCK_N = 128 if tensor_core_dtype else 64
+    if BLOCK_K is None:
+        BLOCK_K = 64 if tensor_core_dtype else 32
+    if num_warps is None:
+        num_warps = 8 if tensor_core_dtype else 4
+    if num_stages is None:
+        num_stages = 3
 
     # Block sizes (power-of-2 required by tl.arange; exposed for auto-tuning)
     _require_pow2(BLOCK_M, "BLOCK_M")
