@@ -24,14 +24,17 @@
 ## 核心亮点
 
 - **每个 kernel 都可验证**：三条算子路径 + SGEMM 全部带独立 NumPy/PyTorch 参考实现与
-  差分测试；RTX 3060 GPU 全量 **123/123 passed**（2026-08-23）。
+  差分测试；RTX 4090 全量 **133/133 passed**（2026-11-29），RTX 3060 历史全量
+  **123/123 passed**（2026-08-23，测试套件当时较小）。
 - **`torch.library` 集成**：`torch.ops.trifuse.*` 注册方式与 vLLM/SGLang 自定义 op 同构，
   `register_fake` 支持接入 `torch.compile` / `torch.export`。
-- **首份带 raw 的性能结果包（RTX 4090，2026-11-06）**：`fused_rmsnorm_rope` 18/18 正确、
-  最大 shape 0.746 ms / **359.9 GB/s**（带宽型）；`fused_gated_mlp` 8/8 正确、峰值
-  **31.8 TFLOPS**（算力型）；JSON 原始样本与 pytest 全量日志归档，并诚实保留一个
-  bf16 容差失败用例，见
-  [`docs/performance/results/2026-11-06-rtx4090/report.md`](docs/performance/results/2026-11-06-rtx4090/report.md)。
+- **最新 RTX 4090 验证结果包（2026-11-29）**：pytest **133/133**；
+  `fused_rmsnorm_rope` 18/18 正确、最大 shape **362.6 GB/s**；
+  `fused_gated_mlp` 8/8 正确、峰值 **30.8 TFLOPS**。同包记录了
+  `test_sgemm_bf16` 的 oracle 诊断与修复：原失败来自后端相关的 `torch.mm` bf16
+  参照，不是 Triton fp32 accumulator 的数值回归，见
+  [`docs/performance/results/2026-11-29-rtx4090/report.md`](docs/performance/results/2026-11-29-rtx4090/report.md)。
+  首份带 raw 的 2026-11-06 快照仍保留作历史基线。
 
 ## 安装
 
@@ -127,15 +130,18 @@ python -m build
 
 2026-08-23 验证结果：CPU-only 模式（`CUDA_VISIBLE_DEVICES=''`）为 **57 passed /
 66 skipped**；RTX 3060 Laptop（PyTorch 2.13.0、Triton 3.7.1）为
-**123/123 passed**。CI 使用 Hypothesis `ci` profile；本地默认使用较快的 `dev`
-profile。
+**123/123 passed**。2026-11-29 RTX 4090（PyTorch 2.7.1+cu128、Triton 3.3.1）
+在当前测试套件上为 **133/133 passed**。CI 使用 Hypothesis `ci` profile；
+本地默认使用较快的 `dev` profile。
 
 ## 性能测量与引用口径
 
 2026-11-06 起本仓有了第一份绑定完整环境、commit 与原始样本的正式结果包：
 [`docs/performance/results/2026-11-06-rtx4090/report.md`](docs/performance/results/2026-11-06-rtx4090/report.md)
 （RTX 4090 / torch 2.7.1+cu128 / Triton 3.3.1，含 JSON 原始样本与 pytest 全量日志）。
-该结果包之前的历史 README 延迟表仍不作为当前性能证据；数值正确性测试也不构成速度优势。
+2026-11-29 的后续快照修正了 bf16 SGEMM 正确性 oracle 并记录 **133/133**：
+[`docs/performance/results/2026-11-29-rtx4090/report.md`](docs/performance/results/2026-11-29-rtx4090/report.md)。
+这些结果包之前的历史 README 延迟表仍不作为当前性能证据；数值正确性测试也不构成速度优势。
 
 `fused_gated_mlp` 计算 `activation(x @ gate_w.T) * (x @ up_w.T)`，输出
 `[batch, seq, intermediate]`，只有两次 GEMM，**不包含 down projection**。
@@ -171,10 +177,10 @@ gelu 使用精确 erf 定义；fp32 输入路径禁用 TF32 截断。数值正�
 | `fused_rmsnorm_rope` | 算子融合为什么省一次 HBM 往返；RoPE half-split 与 interleaved 两种布局；eps 放在 norm 内还是外 |
 | `flash_attention`（online softmax） | 分块 + running max/sum 的等价性推导；causal 边界块处理；与 SDPA 对照的容差设定 |
 | `fused_gated_mlp`（SwiGLU 契约） | 契约显式声明只有 gate/up 两次 GEMM、不含 down projection；activation 可插拔（silu/gegu） |
-| 359.9 GB/s vs 31.8 TFLOPS | 同仓两个 kernel 分别落在带宽受限与算力受限——roofline 判别的实测实例 |
+| 362.6 GB/s vs 30.8 TFLOPS | 同仓两个 kernel 分别落在带宽受限与算力受限——roofline 判别的实测实例 |
 | `custom_op + register_fake` | 与 `torch.library.triton_op`（2.13+）的取舍（见上方注册策略）；torch.compile 图捕获 |
 | autotuner / `BenchmarkSuite` | block 配置搜索、warmup 与统计口径、数值验证失败时拒绝计时 |
-| bf16 SGEMM 容差失败用例 | bf16 累加顺序差异、容差如何设定、诚实保留失败不掩盖 |
+| bf16 SGEMM oracle 修正 | fp32 累加参考 vs 后端相关 `torch.mm` bf16；容差语义与跨硬件测试稳定性 |
 
 ## 项目边界
 

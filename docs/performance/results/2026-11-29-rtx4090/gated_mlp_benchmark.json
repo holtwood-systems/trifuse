@@ -1,0 +1,156 @@
+{
+  "title": "Triton Operators Benchmark Report",
+  "generated": "2026-11-29T01:25:02.437005",
+  "metadata": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "cuda_version": "12.8",
+    "pytorch_version": "2.7.1+cu128"
+  },
+  "results": [
+    {
+      "kernel_name": "fused_gated_mlp_silu",
+      "problem_size": [
+        1,
+        128,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.7659801095724106,
+        "throughput_tflops": 30.839338819367743,
+        "bandwidth_gbps": 246.0658359721836,
+        "bandwidth_utilization": 12.067966452779972
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:56.747655"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_gelu",
+      "problem_size": [
+        1,
+        128,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.787428542971611,
+        "throughput_tflops": 29.999319098662202,
+        "bandwidth_gbps": 239.36335262715423,
+        "bandwidth_utilization": 11.739252213200306
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:56.845730"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_silu",
+      "problem_size": [
+        1,
+        512,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 3.2368560507893562,
+        "throughput_tflops": 29.191684470786818,
+        "bandwidth_gbps": 61.87424243075598,
+        "bandwidth_utilization": 3.034538618477488
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:57.209578"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_gelu",
+      "problem_size": [
+        1,
+        512,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 3.2866407185792923,
+        "throughput_tflops": 28.749500965485705,
+        "bandwidth_gbps": 60.93699711922685,
+        "bandwidth_utilization": 2.9885726885349118
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:57.578590"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_silu",
+      "problem_size": [
+        4,
+        128,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 3.1641722843050957,
+        "throughput_tflops": 29.86224264104867,
+        "bandwidth_gbps": 63.295547146221324,
+        "bandwidth_utilization": 3.10424458784803
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:57.936908"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_gelu",
+      "problem_size": [
+        4,
+        128,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 3.3945778012275696,
+        "throughput_tflops": 27.835355689249532,
+        "bandwidth_gbps": 58.999388945386414,
+        "bandwidth_utilization": 2.8935453136530858
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:58.320959"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_silu",
+      "problem_size": [
+        4,
+        512,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 18.790282644331455,
+        "throughput_tflops": 20.114499031339474,
+        "bandwidth_gbps": 13.169782524514261,
+        "bandwidth_utilization": 0.6458941895298804
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:25:00.417837"
+    },
+    {
+      "kernel_name": "fused_gated_mlp_gelu",
+      "problem_size": [
+        4,
+        512,
+        4096,
+        11264
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 18.060518875718117,
+        "throughput_tflops": 20.9272571097696,
+        "bandwidth_gbps": 13.70192837220799,
+        "bandwidth_utilization": 0.6719925636198132
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:25:02.435845"
+    }
+  ],
+  "comparisons": []
+}

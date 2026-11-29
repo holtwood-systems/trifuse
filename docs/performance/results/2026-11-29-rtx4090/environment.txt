@@ -1,0 +1,10 @@
+commit=77c3c1c
+date_utc=2026-11-29T01:24:35Z
+uname=Linux 8b732357df28 5.15.0-161-generic #171-Ubuntu SMP Sat Oct 11 08:17:01 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+NVIDIA GeForce RTX 4090, 570.86.10, 24564 MiB
+python=3.11.13
+torch=2.7.1+cu128
+torch_cuda=12.8
+triton=3.3.1
+pytest=9.2.0
+device=NVIDIA GeForce RTX 4090

@@ -1,0 +1,318 @@
+{
+  "title": "Triton Operators Benchmark Report",
+  "generated": "2026-11-29T01:24:53.599523",
+  "metadata": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "cuda_version": "12.8",
+    "pytorch_version": "2.7.1+cu128"
+  },
+  "results": [
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        1,
+        128,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05708657205104828,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 18.36817244977219,
+        "bandwidth_utilization": 0.9008421995964782
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.251000"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        1,
+        128,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05680743604898453,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 36.91685712045946,
+        "bandwidth_utilization": 1.8105373771681934
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.258746"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        1,
+        512,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05610726773738861,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 74.75509268481115,
+        "bandwidth_utilization": 3.666262515194269
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.265926"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        1,
+        512,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05696158856153488,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 147.26780295001592,
+        "bandwidth_utilization": 7.222550414419613
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.273344"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        1,
+        2048,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05682263523340225,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 295.25585941388704,
+        "bandwidth_utilization": 14.480424689253901
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.281105"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        1,
+        2048,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.09545553475618362,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 351.5189777701847,
+        "bandwidth_utilization": 17.239773308984045
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.293647"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        4,
+        128,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.056726932525634766,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 73.9384947018703,
+        "bandwidth_utilization": 3.6262135704693623
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.304471"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        4,
+        128,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05650512874126434,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 148.4574619484762,
+        "bandwidth_utilization": 7.280895632588338
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.311506"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        4,
+        512,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.05630511790513992,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 297.9696451087346,
+        "bandwidth_utilization": 14.613518641919304
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.318533"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        4,
+        512,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.09551305323839188,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 351.3072911223055,
+        "bandwidth_utilization": 17.22939142335976
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.330365"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        4,
+        2048,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.15340860933065414,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 437.4517459796195,
+        "bandwidth_utilization": 21.454229817538963
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.351102"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        4,
+        2048,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.41563790291547775,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 322.91984695941915,
+        "bandwidth_utilization": 15.83716758015788
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.404742"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        8,
+        128,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.056287981569767,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 149.03017955267435,
+        "bandwidth_utilization": 7.308983793657399
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.411734"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        8,
+        128,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.056613050401210785,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 296.348913918286,
+        "bandwidth_utilization": 14.53403207053879
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.418809"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        8,
+        512,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.0828997790813446,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 404.7590038457767,
+        "bandwidth_utilization": 19.850858452465754
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.429229"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        8,
+        512,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.16239874064922333,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 413.23512566487966,
+        "bandwidth_utilization": 20.266558394550252
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.450778"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        8,
+        2048,
+        2048
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.38749076426029205,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 346.3765859199703,
+        "bandwidth_utilization": 16.987571648846018
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.501309"
+    },
+    {
+      "kernel_name": "fused_rmsnorm_rope",
+      "problem_size": [
+        8,
+        2048,
+        4096
+      ],
+      "config": {},
+      "metrics": {
+        "latency_ms": 0.740288645029068,
+        "throughput_tflops": 0.0,
+        "bandwidth_gbps": 362.60917657255123,
+        "bandwidth_utilization": 17.78367712469599
+      },
+      "correctness": true,
+      "timestamp": "2026-11-29T01:24:53.598982"
+    }
+  ],
+  "comparisons": []
+}

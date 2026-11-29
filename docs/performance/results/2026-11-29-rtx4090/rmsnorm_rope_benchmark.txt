@@ -1,0 +1,147 @@
+================================================================================
+ Triton Operators Benchmark Report
+================================================================================
+Generated: 2026-11-29 01:24:53
+
+System Information:
+  device: NVIDIA GeForce RTX 4090
+  cuda_version: 12.8
+  pytorch_version: 2.7.1+cu128
+
+--------------------------------------------------------------------------------
+ Benchmark Results
+--------------------------------------------------------------------------------
+
+fused_rmsnorm_rope
+  Problem size: (1, 128, 2048)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 18.4 GB/s (0.9%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (1, 128, 4096)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 36.9 GB/s (1.8%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (1, 512, 2048)
+  Latency: 0.056 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 74.8 GB/s (3.7%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (1, 512, 4096)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 147.3 GB/s (7.2%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (1, 2048, 2048)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 295.3 GB/s (14.5%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (1, 2048, 4096)
+  Latency: 0.095 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 351.5 GB/s (17.2%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (4, 128, 2048)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 73.9 GB/s (3.6%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (4, 128, 4096)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 148.5 GB/s (7.3%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (4, 512, 2048)
+  Latency: 0.056 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 298.0 GB/s (14.6%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (4, 512, 4096)
+  Latency: 0.096 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 351.3 GB/s (17.2%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (4, 2048, 2048)
+  Latency: 0.153 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 437.5 GB/s (21.5%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (4, 2048, 4096)
+  Latency: 0.416 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 322.9 GB/s (15.8%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (8, 128, 2048)
+  Latency: 0.056 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 149.0 GB/s (7.3%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (8, 128, 4096)
+  Latency: 0.057 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 296.3 GB/s (14.5%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (8, 512, 2048)
+  Latency: 0.083 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 404.8 GB/s (19.9%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (8, 512, 4096)
+  Latency: 0.162 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 413.2 GB/s (20.3%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (8, 2048, 2048)
+  Latency: 0.387 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 346.4 GB/s (17.0%)
+  Correct: ✓
+
+fused_rmsnorm_rope
+  Problem size: (8, 2048, 4096)
+  Latency: 0.740 ms
+  Throughput: 0.00 TFLOPS
+  Bandwidth: 362.6 GB/s (17.8%)
+  Correct: ✓
+
+--------------------------------------------------------------------------------
+ Summary
+--------------------------------------------------------------------------------
+Total benchmarks: 18
+Correct: 18/18
+
+================================================================================
