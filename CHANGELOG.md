@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **性能**：`sgemm` 的 fp16/bf16 默认 `BLOCK_K` 调整为 64；RTX 4090
+  K 较大 shape 提升约 2–8%，fp32 默认保留 32 以控制 shared memory。
 - **性能**：`fused_rmsnorm_rope` 将跨 head 的 RoPE pair 展平到同一索引空间，
   默认 `BLOCK_SIZE=256`；RTX 4090 大 shape 逻辑带宽从约 346 GB/s 提升到
   约 915 GB/s。

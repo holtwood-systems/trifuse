@@ -154,7 +154,7 @@ def sgemm(
     b: torch.Tensor,
     BLOCK_M: int = 64,
     BLOCK_N: int = 64,
-    BLOCK_K: int = 32,
+    BLOCK_K: int | None = None,
 ) -> torch.Tensor:
     """Blocked SGEMM: C = A @ B, computed with a Triton kernel.
 
@@ -178,6 +178,11 @@ def sgemm(
         >>> c = sgemm(a, b)
     """
     M, N, K = _validate_sgemm_inputs(a, b)
+
+    # fp16/bf16 tensor-core 路径在 sm_89 上用更深 K pipeline 更快；fp32 的
+    # shared memory 占用翻倍，保留浅 pipeline 以减小老硬件启动失败风险。
+    if BLOCK_K is None:
+        BLOCK_K = 64 if a.dtype in (torch.float16, torch.bfloat16) else 32
 
     c = torch.empty((M, N), device=a.device, dtype=a.dtype)
 
