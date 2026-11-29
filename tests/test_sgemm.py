@@ -58,14 +58,21 @@ def test_sgemm_boundary_shapes(M, N, K, dtype):
 
 
 def test_sgemm_bf16():
-    """bfloat16 is a supported dtype and must match torch.mm."""
+    """bfloat16 output must match an fp32-accumulated reference.
+
+    torch.mm's bf16 backend is environment-dependent; on sm_89/torch 2.7.1 it
+    can be less accurate than the Triton fp32 accumulator, so it is not a stable oracle.
+    """
     torch.manual_seed(2)
     a = torch.randn(32, 128, device="cuda", dtype=torch.bfloat16)
     b = torch.randn(128, 48, device="cuda", dtype=torch.bfloat16)
 
     out = sgemm(a, b)
-    ref = a @ b
-    assert torch.allclose(out.float(), ref.float(), rtol=1e-2, atol=1e-2)
+    ref = a.float() @ b.float()
+    assert torch.allclose(out.float(), ref, rtol=1e-2, atol=1e-2), (
+        "BF16 SGEMM mismatch vs fp32 reference: "
+        f"max abs diff = {(out.float() - ref).abs().max().item()}"
+    )
 
 
 def test_sgemm_custom_tile_sizes():

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **测试修复**：`test_sgemm_bf16` 的正确性 oracle 从后端相关的
+  `torch.mm` bf16 改为 fp32 累加参考；RTX 4090 / torch 2.7.1 诊断表明
+  Triton 的 fp32 accumulator 本就比 torch.mm bf16 更接近 fp32 参考，
+  因此原失败是 oracle 选择问题而非 kernel 数值回归。
 - **修复**：FlashAttention 的 launch grid 由
   `(query_blocks, batch * heads)` 压成一维，避免 `batch * heads > 65535`
   （CUDA `gridDim.y` 上限）时无法启动；`query_block` 仍是变化最快的维度，
