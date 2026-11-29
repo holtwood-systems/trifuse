@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **性能审计**：归档 RTX 4090 FlashAttention/SDPA 边界与 tile sweep；因无跨
+  shape、head_dim、causal 一致占优配置，审慎不采纳静态 tile 调优。
 - **性能**：`sgemm` 的 fp16/bf16 默认 `BLOCK_K` 调整为 64；RTX 4090
   K 较大 shape 提升约 2–8%，fp32 默认保留 32 以控制 shared memory。
 - **性能**：`fused_rmsnorm_rope` 将跨 head 的 RoPE pair 展平到同一索引空间，
