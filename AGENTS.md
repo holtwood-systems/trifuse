@@ -1,5 +1,6 @@
 # trifuse · Agent 约定
 
+<!-- BEGIN agents-block: holtwood-systems/portfolio/agents-block/block.md -->
 ## 重要改动必须留笔记
 
 本仓使用 [write-notes-like-deepseek](.agents/skills/write-notes-like-deepseek/SKILL.md)
@@ -22,3 +23,4 @@
   `.agents/skills/writing-for-agents/SKILL.md`
 - 写/改用户可见技术文档（README、docs/）：遵循
   `.agents/skills/documentation-writer/SKILL.md`（Diátaxis 四象限）
+<!-- END agents-block: holtwood-systems/portfolio/agents-block/block.md -->

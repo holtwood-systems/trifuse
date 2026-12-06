@@ -1,0 +1,44 @@
+{
+  "source": "holtwood-systems/portfolio/agents-block",
+  "sourceCommit": "02ab679",
+  "block": {
+    "path": "AGENTS.md",
+    "sha256": "c5d41920afe89ba3bb88b85b294a979511b0e3c9c621d193894f1b58b426fa78"
+  },
+  "managedDirs": [
+    ".agents/skills/documentation-writer",
+    ".agents/skills/write-notes-like-deepseek",
+    ".agents/skills/writing-for-agents"
+  ],
+  "npmScripts": {
+    "verify-notes": "npx tsx scripts/verify-agent-note-tree.ts && npx tsx scripts/verify-agent-note-format.ts && npx tsx scripts/verify-archived-agent-notes.ts && npx tsx --test scripts/test-agent-note-archive.ts && npx tsx scripts/verify-agents-sync.ts"
+  },
+  "files": {
+    ".agents/skills/documentation-writer/SKILL.md": "7e8244988c9f4eb63bf8c0edf160578544621eb96e5e51e2d848f1401c5de8f1",
+    ".agents/skills/write-notes-like-deepseek/references/archiving.md": "894ea4639b20d3e404a110259492e2472ab16edf454e0d949327bdb494b026fe",
+    ".agents/skills/write-notes-like-deepseek/references/classification.md": "6f33394aeba1deed850ff2bbd2ea384528ceba7d902f17f93ac88bcde12dc8bb",
+    ".agents/skills/write-notes-like-deepseek/references/note-format.md": "a79fd05c042ed26c9b1f12fd75107874df56d43170885e37a289cf591b8198f1",
+    ".agents/skills/write-notes-like-deepseek/references/prose-checklist.md": "e9e193d7e261a379870e0f9b708ee9fd5bb546abec7553d62a2b51b11249e4c6",
+    ".agents/skills/write-notes-like-deepseek/references/quality-gate.md": "dbd28655da018cd6a284cee9f4582b2becc1813039e5483256f68696ff7ee667",
+    ".agents/skills/write-notes-like-deepseek/references/simplification-checklist.md": "dfd3964d97aa6ca0f897c6898223371a497a111e8058ac976abe082f155f46ea",
+    ".agents/skills/write-notes-like-deepseek/references/verification.md": "1b964d5dcb3df6be0371fa96956ad090b17d404f4d7ee2ffb4f85e86164c4d67",
+    ".agents/skills/write-notes-like-deepseek/references/when-to-write.md": "835d7f24b09fff787fc28a989efabf06ff6ed05ddb682278270cce8586465c7c",
+    ".agents/skills/write-notes-like-deepseek/SKILL.md": "e7042a4da388febacb5733aa29078037a0ee20b1c4d49c38cbb4141c45126bb7",
+    ".agents/skills/write-notes-like-deepseek/templates/implemented.md": "e749fb276653fb9cc8547dcffb05d321c17e6d47a52d5d9f931013ca8c2ad7ee",
+    ".agents/skills/write-notes-like-deepseek/templates/proposed.md": "5f1ca4c292a92c7ebad7c6e45764fe06a49249fa4c8f56bc0743e2611da81873",
+    ".agents/skills/write-notes-like-deepseek/templates/rejected.md": "7e89cf61829c691fc74d754444b937b53479d95739dccfb40978d3163404fbd0",
+    ".agents/skills/writing-for-agents/agents/openai.yaml": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b",
+    ".agents/skills/writing-for-agents/SKILL-MECHANICS.md": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+    ".agents/skills/writing-for-agents/SKILL.md": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+    ".github/workflows/verify-notes.yml": "14083795ac17db8f15ea7a8aee9d3901c5c2c7c3903e72d58cbc9168c2184a62",
+    "scripts/agent-note-archive-manifest.ts": "e33865307e699f957828522dc8047e9f5bec1047aa4acfcebfc9495ebf7dd419",
+    "scripts/agent-note-tree.ts": "19c76e73c5babad50bb84585216c8bd899cb89c9a32009b5dec0f77ba1465d79",
+    "scripts/archive-agent-note.ts": "96b6068d9d6e590f6d22dda29100614274c9542a21e144646537104c3f97caf6",
+    "scripts/check-note-anchors.ts": "5c8295bc32772cae64c2a19b4385bbf3af6da7f4eb69d4fb155734356453bdf8",
+    "scripts/test-agent-note-archive.ts": "61b2980e0352038b2d324fe24e8b0774ff002eeb0e8f0527caf89f0aac79d9d0",
+    "scripts/verify-agent-note-format.ts": "1f3241b9ec411572812e730763623f3f7bd87185342a74961c4d7e7d7ebc53a6",
+    "scripts/verify-agent-note-tree.ts": "b0e18a79c9b78ac6227eedf5515480154424fded3f3c017b0606ecdffb2251f7",
+    "scripts/verify-agents-sync.ts": "492d40fe8abe903783277700d2e3275e8c75d34e7af136273e155b4e0f41c530",
+    "scripts/verify-archived-agent-notes.ts": "b2b1158c54ca4ddae8a22ec8cb230b207c2ec7a0334e5188b41e46235da4bc5f"
+  }
+}
