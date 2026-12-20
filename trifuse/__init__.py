@@ -1,11 +1,5 @@
 """面向 Transformer 推理学习的精简 Triton 算子库。"""
 
-from trifuse.autotuner import (
-    GATED_MLP_CONFIGS,
-    RMSNORM_ROPE_CONFIGS,
-    ConfigCache,
-    TritonAutoTuner,
-)
 from trifuse.benchmark import (
     BenchmarkSuite,
     CorrectnessVerifier,
@@ -44,10 +38,6 @@ __all__ = [
     "UnsupportedDtypeError",
     "TuningFailedError",
     "DeviceError",
-    "TritonAutoTuner",
-    "ConfigCache",
-    "RMSNORM_ROPE_CONFIGS",
-    "GATED_MLP_CONFIGS",
     "BenchmarkSuite",
     "CorrectnessVerifier",
     "PerformanceReport",

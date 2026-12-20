@@ -11,7 +11,7 @@ trifuse 是一个小型 Triton 算子仓库，用几条 Transformer 推理路径
 - `flash_attention`：带 online softmax 的 FlashAttention 前向，支持 causal mask
 - `sgemm`：基础 SGEMM/BF16 验证路径
 
-仓库还包含 NumPy/PyTorch 参考实现、输入契约、benchmark、autotuner 和 `torch.ops.trifuse.*` 注册。旧版假 FP8 路径已经删除：它实际只是存储在 `uint8` 中的线性量化，不是真 E4M3。
+仓库还包含 NumPy/PyTorch 参考实现、输入契约、benchmark 和 `torch.ops.trifuse.*` 注册。`trifuse.autotuner` 是 experimental 内部模块——它未接入任何 kernel 的 dispatch，不在包根公共面导出，按需显式导入即可，接口随时可能变化。旧版假 FP8 路径已经删除：它实际只是存储在 `uint8` 中的线性量化，不是真 E4M3。
 
 ## 安装
 
