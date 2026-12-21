@@ -73,6 +73,8 @@ python -m build
 
 数值测试会把 Triton 结果与独立 NumPy/PyTorch 参考实现对比。`BenchmarkSuite` 在数值验证失败时拒绝计时，避免把错误实现的速度写成结果。
 
+部分上游 PyTorch 构建（已在 torch `2.15.0+cu132` / Triton `3.9.0` 观察到）会在 Inductor 初始化阶段因 `flex_attention` 模板重复注册而失败，尚未进入 trifuse 编译。`test_torch_compile_smoke` 只对精确的 `duplicate template name` 使用 strict xfail：该 xfail 表示当前环境没有编译覆盖，不代表 trifuse compile 已通过；上游修复后 strict XPASS 会强制移除豁免。
+
 ## 性能结果
 
 最新的 RTX 4090 结果包见 [`docs/performance/results/2026-11-29-rtx4090/report.md`](docs/performance/results/2026-11-29-rtx4090/report.md)。这次运行 pytest 133/133 通过，并记录了 bf16 SGEMM oracle 的修正；`fused_rmsnorm_rope` 最大 shape 的逻辑带宽为 914.8 GB/s，`fused_gated_mlp` 配对 A/B 峰值为 132.2 TFLOPS。

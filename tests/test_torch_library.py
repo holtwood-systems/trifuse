@@ -12,6 +12,20 @@ import torch
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
 
 
+def _has_upstream_inductor_template_conflict():
+    """识别 Inductor 初始化阶段的上游模板注册冲突，避免误判为 trifuse 编译失败。"""
+    try:
+        import torch._inductor.compile_fx  # noqa: F401
+    except AssertionError as exc:
+        return str(exc) == "duplicate template name"
+    return False
+
+
+_INDUCTOR_TEMPLATE_CONFLICT = (
+    torch.cuda.is_available() and _has_upstream_inductor_template_conflict()
+)
+
+
 def test_sgemm_op_matches_torch_mm():
     """torch.ops.trifuse.sgemm 应与 torch.mm 差分一致。"""
     import trifuse  # noqa: F401  # 触发 torch.ops.trifuse.* 注册
@@ -84,6 +98,11 @@ def test_ops_reject_cpu_tensors():
         torch.ops.trifuse.fused_gated_mlp(x, weight, weight)
 
 
+@pytest.mark.xfail(
+    _INDUCTOR_TEMPLATE_CONFLICT,
+    reason="upstream torch Inductor has conflicting flex_attention template registrations",
+    strict=True,
+)
 def test_torch_compile_smoke():
     """torch.compile 对三个公开 op 做 smoke：必须编译成功且结果正确。"""
     import trifuse  # noqa: F401
