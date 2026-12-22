@@ -73,7 +73,7 @@ python -m build
 
 数值测试会把 Triton 结果与独立 NumPy/PyTorch 参考实现对比。`BenchmarkSuite` 在数值验证失败时拒绝计时，避免把错误实现的速度写成结果。
 
-部分上游 PyTorch 构建（已在 torch `2.15.0+cu132` / Triton `3.9.0` 观察到）会在 Inductor 初始化阶段因 `flex_attention` 模板重复注册而失败，尚未进入 trifuse 编译。`test_torch_compile_smoke` 只对精确的 `duplicate template name` 使用 strict xfail：该 xfail 表示当前环境没有编译覆盖，不代表 trifuse compile 已通过；上游修复后 strict XPASS 会强制移除豁免。
+若本机 torch 安装损坏（旧版本卸载不完整残留 legacy `torch/_inductor/kernel/flex_attention.py`），Inductor 初始化会因模板重复注册失败。`test_torch_compile_smoke` 对此类环境污染响亮失败并附修复指引，不做豁免——compile 覆盖要求真实通过。诊断方法与修复记录见 `.agents/notes/implemented/testing/2026-12-22-inductor-conflict-env-corruption-diagnosis.md`。
 
 ## 性能结果
 

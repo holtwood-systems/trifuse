@@ -12,18 +12,18 @@ import torch
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
 
 
-def _has_upstream_inductor_template_conflict():
-    """识别 Inductor 初始化阶段的上游模板注册冲突，避免误判为 trifuse 编译失败。"""
+def _has_inductor_template_conflict():
+    """识别 Inductor 初始化阶段的模板重复注册冲突。
+
+    该冲突不是上游缺陷：干净 torch 安装不会同时存在 legacy
+    `torch/_inductor/kernel/flex_attention.py` 与新布局 `flex/` 包；
+    两者并存是旧版本 torch 卸载不完整的残留（可用 wheel RECORD 核对）。
+    """
     try:
         import torch._inductor.compile_fx  # noqa: F401
     except AssertionError as exc:
         return str(exc) == "duplicate template name"
     return False
-
-
-_INDUCTOR_TEMPLATE_CONFLICT = (
-    torch.cuda.is_available() and _has_upstream_inductor_template_conflict()
-)
 
 
 def test_sgemm_op_matches_torch_mm():
@@ -98,13 +98,15 @@ def test_ops_reject_cpu_tensors():
         torch.ops.trifuse.fused_gated_mlp(x, weight, weight)
 
 
-@pytest.mark.xfail(
-    _INDUCTOR_TEMPLATE_CONFLICT,
-    reason="upstream torch Inductor has conflicting flex_attention template registrations",
-    strict=True,
-)
 def test_torch_compile_smoke():
     """torch.compile 对三个公开 op 做 smoke：必须编译成功且结果正确。"""
+    if _has_inductor_template_conflict():
+        pytest.fail(
+            "torch 安装损坏：Inductor flex_attention 模板重复注册，原因是旧版本 "
+            "torch 卸载不完整残留 legacy torch/_inductor/kernel/flex_attention.py"
+            "（干净 wheel 不含此文件，可对照明细 torch-*.dist-info/RECORD）。"
+            "修复：删除不在当前 wheel RECORD 中的残留文件后重装或重装 torch。"
+        )
     import trifuse  # noqa: F401
     from trifuse.reference import fused_rmsnorm_rope as ref_rmsnorm_rope
     from trifuse.reference import gated_mlp as ref_gated_mlp
