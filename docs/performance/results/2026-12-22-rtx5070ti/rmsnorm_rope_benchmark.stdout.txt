@@ -1,0 +1,44 @@
+/home/shane/.local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+============================================================
+RMSNorm + RoPE Fusion Example
+============================================================
+Using GPU: NVIDIA GeForce RTX 5070 Ti
+
+============================================================
+Functional API Demo
+============================================================
+Input shape: torch.Size([4, 512, 1024])
+Weight shape: torch.Size([1024])
+Position embedding shape: torch.Size([512, 64]) (full [seq_len, head_dim] via concat)
+Output shape: torch.Size([4, 512, 1024])
+Output dtype: torch.float16
+
+Numerical Accuracy:
+  Max absolute error: 0.003906
+  Mean absolute error: 0.000214
+✓ Correctness verified!
+
+============================================================
+Module API Demo
+============================================================
+Module: FusedRMSNormRoPE()
+Input shape: torch.Size([4, 512, 1024])
+Output shape: torch.Size([4, 512, 1024])
+✓ Module API works correctly!
+
+============================================================
+Performance Benchmark
+============================================================
+Input shape: torch.Size([8, 2048, 4096])
+Warmup runs: 10
+Benchmark runs: 100
+
+Results:
+  Fused kernel:   0.360 ms
+  Unfused (ref):  6.019 ms
+  Speedup:        16.73x
+
+============================================================
+Example completed successfully! 🎉
+============================================================

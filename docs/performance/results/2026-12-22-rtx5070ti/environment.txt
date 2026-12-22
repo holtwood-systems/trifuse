@@ -1,0 +1,5 @@
+2026-12-22T08:24:11Z
+NVIDIA GeForce RTX 5070 Ti, 616.56, 16303 MiB
+Cuda compilation tools, release 13.3, V13.3.73
+torch 2.15.0+cu132 triton 3.9.0
+x86_64

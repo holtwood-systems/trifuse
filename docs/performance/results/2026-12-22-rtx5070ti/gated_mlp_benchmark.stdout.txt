@@ -1,0 +1,71 @@
+/home/shane/.local/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+============================================================
+Gated MLP Fusion Example
+============================================================
+Using GPU: NVIDIA GeForce RTX 5070 Ti
+
+============================================================
+SwiGLU Demo (SiLU Activation)
+============================================================
+Input shape: torch.Size([4, 512, 1024])
+Gate weight shape: torch.Size([2816, 1024])
+Up weight shape: torch.Size([2816, 1024])
+Activation: SiLU (SwiGLU)
+Output shape: torch.Size([4, 512, 2816])
+
+Numerical Accuracy:
+  Max absolute error: 0.125000
+  Max relative error: 0.059605
+✓ SwiGLU correctness verified!
+
+============================================================
+GeGLU Demo (GELU Activation)
+============================================================
+Input shape: torch.Size([4, 512, 1024])
+Activation: GELU (GeGLU)
+Output shape: torch.Size([4, 512, 2816])
+
+Numerical Accuracy:
+  Max absolute error: 0.125000
+✓ GeGLU correctness verified!
+
+============================================================
+Module API Demo
+============================================================
+SiLU Module: FusedGatedMLP()
+GELU Module: FusedGatedMLP()
+
+Input shape: torch.Size([4, 512, 1024])
+SiLU output shape: torch.Size([4, 512, 2816])
+GELU output shape: torch.Size([4, 512, 2816])
+✓ Module API works correctly!
+
+============================================================
+Transformer MLP Block Demo
+============================================================
+Model architecture:
+  Hidden dim: 1024
+  Intermediate dim: 2816
+  Expansion ratio: 2.75x
+
+Input shape: torch.Size([4, 512, 1024])
+Output shape: torch.Size([4, 512, 1024])
+✓ Transformer MLP block works correctly!
+
+============================================================
+Performance Benchmark
+============================================================
+Input shape: torch.Size([8, 2048, 4096])
+Intermediate dim: 11008
+Warmup runs: 10
+Benchmark runs: 100
+
+Results:
+  Fused kernel:   38.662 ms
+  Unfused (ref):  32.406 ms
+  Speedup:        0.84x
+
+============================================================
+Example completed successfully! 🎉
+============================================================
