@@ -77,7 +77,7 @@ python -m build
 
 ## 性能结果
 
-最新的 RTX 4090 结果包见 [`docs/performance/results/2026-11-29-rtx4090/report.md`](docs/performance/results/2026-11-29-rtx4090/report.md)。这次运行 pytest 133/133 通过，并记录了 bf16 SGEMM oracle 的修正；`fused_rmsnorm_rope` 最大 shape 的逻辑带宽为 914.8 GB/s，`fused_gated_mlp` 配对 A/B 峰值为 132.2 TFLOPS。
+最新的 RTX 4090 结果包见 [`docs/performance/results/2026-11-29-rtx4090/report.md`](docs/performance/results/2026-11-29-rtx4090/report.md)。这次运行 pytest 133/133 通过，并记录了 bf16 SGEMM oracle 的修正；该快照中 `fused_rmsnorm_rope` 最大 shape 的逻辑带宽为 362.6 GB/s。随后的配对优化 A/B（[`rmsnorm-rope-pairs` 报告](docs/performance/results/2026-11-29-rtx4090-rmsnorm-rope-pairs/report.md)）把 `(8,2048,4096)` 优化到 914.8 GB/s（2.64×），`fused_gated_mlp` 配对 A/B 峰值为 132.2 TFLOPS。
 
 这些数字绑定固定 GPU、Torch/Triton 版本、shape 和统计口径。逻辑带宽不是硬件计数器，benchmark 均值也包含 Python/launch 开销；引用前请读结果包里的完整说明。
 
