@@ -263,11 +263,22 @@ def fused_gated_mlp(
 
     # fp16/bf16 使用 LLM 形状上的大张量核心 tile；fp32 输入的共享内存占用翻倍，
     # 保留小 tile 以避免在 sm_89 99KB 共享内存上限下启动失败。
+    #
+    # sm_120（Blackwell 消费级）走 BLOCK_N=64 变体：RTX 5070 Ti 配对测量中
+    # 128x64 在全部实测形状上稳定优于 128x128（large ~1.16x、decode-like M=1
+    # 约 1.37x），而 128x128 是 sm_89/RTX 4090 上的已验证最优——两代的最佳
+    # tile 形状不同，最优默认值必须按计算能力分档；其余架构维持 sm_89 证据
+    # 下的保守默认。详见
+    # .agents/notes/implemented/feature/2026-11-29-gated-mlp-default-tile-config.md
     tensor_core_dtype = x.dtype in (torch.float16, torch.bfloat16)
+    is_sm120 = tensor_core_dtype and torch.cuda.get_device_capability(x.device) == (12, 0)
     if BLOCK_M is None:
         BLOCK_M = 128 if tensor_core_dtype else 32
     if BLOCK_N is None:
-        BLOCK_N = 128 if tensor_core_dtype else 64
+        if not tensor_core_dtype:
+            BLOCK_N = 64
+        else:
+            BLOCK_N = 64 if is_sm120 else 128
     if BLOCK_K is None:
         BLOCK_K = 64 if tensor_core_dtype else 32
     if num_warps is None:
